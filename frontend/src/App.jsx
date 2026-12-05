@@ -1,37 +1,71 @@
+
+import { useState } from 'react'
+import TaskInput from './components/TaskInput'
+import TaskItem from './components/TaskItem'
 import './App.css'
 
 function App() {
+  const [task, setTask] = useState('')
+  const [tasks, setTasks] = useState([])
+
+  const addTask = () => {
+    if (task.trim() === '') {
+      return
+    }
+
+    const newTask = {
+      id: crypto.randomUUID(),
+      title: task.trim(),
+      completed: false
+    }
+
+    setTasks([...tasks, newTask])
+    setTask('')
+  }
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((item) => item.id !== id))
+  }
+
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map((item) =>
+        item.id === id
+          ? { ...item, completed: !item.completed }
+          : item
+      )
+    )
+  }
+
+  const remainingTasks = tasks.filter(
+    (item) => !item.completed
+  ).length
+
   return (
     <div className="container">
       <h1>TaskFlow</h1>
       <p>Manage your daily tasks</p>
 
-      <div className="task-input">
-        <input type="text" placeholder="Enter a task..." />
-        <button>Add Task</button>
-      </div>
+      <TaskInput
+        task={task}
+        setTask={setTask}
+        addTask={addTask}
+      />
 
       <div className="task-list">
-        <div className="task">
-          <input type="checkbox" />
-          <span>Learn React</span>
-          <button className="delete">Delete</button>
-        </div>
-
-        <div className="task">
-          <input type="checkbox" />
-          <span>Learn Node.js</span>
-          <button className="delete">Delete</button>
-        </div>
-
-        <div className="task">
-          <input type="checkbox" />
-          <span>Learn MongoDB</span>
-          <button className="delete">Delete</button>
-        </div>
+        {tasks.map((item) => (
+          <TaskItem
+            key={item.id}
+            item={item}
+            deleteTask={deleteTask}
+            toggleTask={toggleTask}
+          />
+        ))}
       </div>
 
-      <p>3 tasks remaining</p>
+      {tasks.length === 0 && <p>No tasks available</p>}
+
+      <p>{remainingTasks} tasks remaining</p>
     </div>
   )
 }
