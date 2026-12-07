@@ -1,8 +1,13 @@
+require('dotenv').config()
+
 const express = require("express");
 const cors = require("cors");
-const taskRoutes = require('./routes/taskRoutes')
+const connectDB = require('./config/db');
+const taskRoutes = require('./routes/taskRoutes');
 
 const app = express(); //creates Express application
+
+const PORT = process.env.PORT || 5000
 
 // middleware
 app.use(cors());
@@ -14,6 +19,16 @@ app.get("/", (req, res) => {
 
 app.use('/api/tasks', taskRoutes)
 
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
-});
+// app.listen(5000, () => {
+//     console.log("Server running on port 5000");
+// });
+
+const startServer = async () => {
+    await connectDB()
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`)
+    })
+}
+
+startServer()
