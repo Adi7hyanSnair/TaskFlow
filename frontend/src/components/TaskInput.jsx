@@ -1,15 +1,24 @@
-function TaskInput({ task, setTask, addTask }) {
+function TaskInput({ task, setTask, addTask, busy }) {
     return (
-        <div className="task-input">
-            <input 
+        <form
+            className="task-input"
+            onSubmit={addTask}
+        >
+            <input
                 type="text"
-                placeholder="Enter a Task..."
+                placeholder="Enter a task..."
                 value={task}
-                onChange={(e) => setTask(e.target.value)} 
+                onChange={(e) => setTask(e.target.value)}
+                disabled={busy}
             />
 
-            <button onClick={addTask}>Add Task</button>
-        </div>
+            <button
+                type="submit"
+                disabled={busy || !task.trim()}
+            >
+                Add Task
+            </button>
+        </form>
     )
 }
 
