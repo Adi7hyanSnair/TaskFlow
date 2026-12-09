@@ -8,12 +8,20 @@ const {
     deleteTask
 } = require('../controllers/taskController')
 
+const protect = require('../middleware/authMiddleware')
+
 const router = express.Router()
 
+router.use(protect)
+
 router.get('/', getTasks)
+
 router.get('/:id', getTask)
+
 router.post('/', createTask)
+
 router.patch('/:id', updateTask)
+
 router.delete('/:id', deleteTask)
 
 module.exports = router
