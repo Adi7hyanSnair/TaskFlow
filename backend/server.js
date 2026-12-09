@@ -1,34 +1,62 @@
 require('dotenv').config()
 
-const express = require("express");
-const cors = require("cors");
-const connectDB = require('./config/db');
-const taskRoutes = require('./routes/taskRoutes');
+const express = require('express')
+const cors = require('cors')
 
-const app = express(); //creates Express application
+const connectDB = require('./config/db')
+const User = require('./models/User')
 
-const PORT = process.env.PORT || 5000
+const taskRoutes = require('./routes/taskRoutes')
+const authRoutes = require('./routes/authRoutes')
 
-// middleware
-app.use(cors());
-app.use(express.json());
+const app = express()
 
-app.get("/", (req, res) => {
-    res.send("TaskFlow Backend is running");
-});
+app.use(cors({
+    origin: 'http://localhost:5173'
+}))
+
+app.use(express.json())
+
+app.get('/', (req, res) => {
+    res.send('TaskFlow Backend is Running')
+})
+
+app.use('/api/auth', authRoutes)
 
 app.use('/api/tasks', taskRoutes)
 
-// app.listen(5000, () => {
-//     console.log("Server running on port 5000");
-// });
+const PORT = process.env.PORT || 5000
 
 const startServer = async () => {
-    await connectDB()
+    try {
+        if (
+            !process.env.JWT_SECRET ||
+            process.env.JWT_SECRET.length < 32
+        ) {
+            throw new Error(
+                'A strong JWT_SECRET is required'
+            )
+        }
 
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`)
-    })
+        await connectDB()
+
+        // Wait for the User model's configured indexes
+        await User.init()
+
+        app.listen(PORT, () => {
+            console.log(
+                `Server running on port ${PORT}`
+            )
+        })
+
+    } catch (error) {
+        console.error(
+            'Server startup failed:',
+            error.message
+        )
+
+        process.exit(1)
+    }
 }
 
 startServer()

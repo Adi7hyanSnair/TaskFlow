@@ -5,12 +5,20 @@ const taskSchema = new mongoose.Schema(
         title: {
             type: String,
             required: true,
-            trim: true
+            trim: true,
+            maxlength: 200
         },
 
         completed: {
             type: Boolean,
             default: false
+        },
+
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true,
+            index: true
         }
     },
     {
@@ -18,6 +26,4 @@ const taskSchema = new mongoose.Schema(
     }
 )
 
-const Task = mongoose.model('Task', taskSchema)
-
-module.exports = Task
+module.exports = mongoose.model('Task', taskSchema)
