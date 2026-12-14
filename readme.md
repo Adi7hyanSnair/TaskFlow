@@ -7,7 +7,7 @@ authentication and personalized task management.
 
 ## Live Demo
 
-- Frontend: YOUR_VERCEL_URL
+- Frontend: https://task-flow-neon-alpha.vercel.app/
 - Backend: YOUR_RENDER_URL
 
 ## Features
