@@ -122,6 +122,7 @@ function Dashboard() {
     }
 
     // Complete or uncomplete a task
+    
     const toggleTask = async (id) => {
 
         if (busy || loading) return
@@ -142,22 +143,23 @@ function Dashboard() {
 
             setTasks((previousTasks) =>
                 previousTasks.map((item) =>
-                    item._id === id
-                        ? updatedTask
-                        : item
+                    item._id === id ? updatedTask : item
                 )
             )
 
         } catch (error) {
+            console.error('Update failed:', error)
+
             setError(
                 error.response?.data?.message ||
-                'Failed to update task'
+            '   Failed to update task'
             )
 
         } finally {
             setBusy(false)
         }
     }
+
 
     // Calculate remaining tasks
     const remainingTasks = tasks.filter(

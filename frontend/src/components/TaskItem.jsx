@@ -1,23 +1,16 @@
-function TaskItem({
-    item,
-    deleteTask,
-    toggleTask,
-    busy
-}) {
+
+function TaskItem({ item, deleteTask, toggleTask, busy }) {
     return (
         <div className="task">
+
             <input
                 type="checkbox"
                 checked={item.completed}
-                onChange={() => toggleTask(item)}
+                onChange={() => toggleTask(item._id)}
                 disabled={busy}
             />
 
-            <span
-                className={
-                    item.completed ? 'completed' : ''
-                }
-            >
+            <span className={item.completed ? 'completed' : ''}>
                 {item.title}
             </span>
 
@@ -28,6 +21,7 @@ function TaskItem({
             >
                 Delete
             </button>
+
         </div>
     )
 }
